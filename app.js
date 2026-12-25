@@ -269,11 +269,13 @@
   }
   function load() {
     $("error").hidden = true;
+    $("loading").hidden = false;
     fetch("packs.json").then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (d) { packs = d; jsonld(); render(); })
-      .catch(function () { $("error").hidden = false; });
+      .catch(function () { $("error").hidden = false; })
+      .finally(function () { $("loading").hidden = true; });
   }
   (function init() {
     var u = new URLSearchParams(location.search);
